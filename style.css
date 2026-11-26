@@ -1,0 +1,442 @@
+/* Här väljs samtliga färger ut, vill man ändra sen så kan man ändra här för hela. */
+:root {
+    --kex: #F5EBDD;        /* ljus bakgrund (själva sidan) */
+    --kex-mork: #E9DFD1;   /* receptkort */
+    --choklad: #7C5040;    /* text, header, footer */
+    --terrakotta: #B66745; /* dekorfärg: linjer och ramar (inte text) */
+    --choklad-mork: #4A2C20; /* hovring och starka rubriker */
+    --gradde: #FFF8EE;       /* ramar och hovring */
+}
+
+/* box-sizing: border-box gör att padding och border räknas in i elementets
+   angivna bredd, så slipper man räkna ut det själv, monthar rekomenderar. Gäller alla element. */
+* {
+  box-sizing: border-box;
+}
+
+/* BODY: grundutseendet för hela sidan. Allt annat ärver från body om inget
+   annat anges. Palatino med reservtypsnitt: om första typsnittet saknas
+   på besökarens dator används nästa i listan. Radhöjd 1.6 ger luftig
+   och lättläst text. där det står "var" är variabeln som refererar till den definerade färgen. då vet den o jag skriver choklad att
+   det är choklad variabeln som den menar, förstår inte varför den måste skrivas med två streck men det är väl att synthaxen är så. Använder som
+   sagt root variabeln för att inte behöva upprepa samma kod flera gånger. */
+
+body {
+  margin: 0;
+  background-color: var(--kex);
+  color: var(--choklad);
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: 1.125rem;   /* 18px, lite större än standard för läsbarhet */
+  line-height: 1.6;
+}
+
+/* Alla bilder får aldrig bli bredare än sin behållare och behåller
+   proportionerna. Viktigt för mobil. Som jag förstår det gör auto på height att
+   varje device får sin anpassning. */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* Alla rubriker delar typsnitt, radhöjd och färg. Storlek anges
+   separat för varje nivå nedan (rubrikskala). */
+h1, h2, h3, h4 {
+  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  color: var(--choklad);
+  line-height: 1.2;
+  margin-top: 0;
+}
+
+/* H1: sidans huvudrubrik, i sidhuvudet. Normal vikt, stor storlek. Jag valde 2.75rem (ca 44px)
+för att rubriken ska vara det första man ser och tydligt alltså större än h2 och h3.
+Jag använder rem i stället för px eftersom den följer med om användaren har ändrat textstorleken i sin webbläsare.  */
+h1 {
+  font-size: 2.75rem;
+  font-weight: normal;
+  margin-bottom: 0.25em;
+}
+
+/* H2: sektionsrubriker ("Om sju sorters kakor", "Recepten").
+   Fet text och en linje under som markerar ny sektion. */
+h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  padding-bottom: 0.3em; /* luft mellan texten och linjen */
+  margin-bottom: 0.75em; /* luft mellan linjen och texten under*/
+  border-bottom: 3px solid var(--terrakotta); /* linje under rubriken som en detalj */
+}
+
+/* H3: receptnamn. Mindre än h2, fortfarande fet. */
+h3 {
+  font-size: 1.5rem;
+  /* rem räknas utifrån webbläsarens grundstorlek medan em räknas utifrån elementets egna font-storlek, 
+  viktig detalj, webbläsarens standard brukar vara 16 px och därför blir 1,5 rem 1,5 x 16px = 24px */
+  font-weight: bold;
+  margin-bottom: 0.4em;
+}
+
+
+/* font-weight bold eftersom h4 är så nära vanlig text i storlek är det den feta stilen
+   som gör att den sticker ut som rubrik. margin-bottom 0.3em ger lite luft under rubriken 
+   så att den hör ihop med texten under. */
+h4 {
+  font-size: 1.15rem;
+  font-weight: bold;
+  margin-bottom: 0.3em;
+}
+
+
+/* Brödtext: max 65 tecken per rad (ch = bredden av tecknet "0"), eftersom långa rader är
+   svåra att läsa. Tumregeln är 45-75 tecken per rad. */
+p, li {
+  max-width: 65ch;
+}
+
+
+/* Lite luft mellan stycken. 1em betyder att luften är lika stor som textens höjd, 
+alltså 16px i standardinställningen */
+p {
+  margin-top: 0;
+  margin-bottom: 1em;
+}
+
+/* Line-height är avståndet mellan raderna i en text, mätt från en rad till nästa. 
+1.8 gör att varje rad får en höjd som är 1,8 gånger textens storlek. */
+
+
+ /* reglerna för båda sorters listor, lite indrag så att punkterna får plats + extra luft mellan raderna.
+Lättare att hitta rätt rad när man följer en lista
+ */
+ul, ol {
+  padding-left: 1.5em;
+  line-height: 1.8;
+}
+
+
+/* a är länkar, färgen på länken = var = hämtar färgen som för övrigt finns under root. Text decoration underline är understrykning, 
+länkar kan dra fördel av att vara understrukna för då förstår folk att dom kan klicka på den för färgen är i övrigt samma färg och 
+annars finns det ingen indikator sen lades även till en tjocklek på understrykningen. Underline offset avgör hur långt ner understrykningen ligger.
+Det räckte med 3 px för att den skulle hamna lite under bokstäverna.
+ */
+a:link,
+a:visited {
+  color: var(--choklad);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+
+
+
+/* a väljer länkarna, hover gäller när musen ligger över länken. 
+focus gäller när länken är markerad via tangentbordet
+folk som ej använder mus får samma respons. Kommatecknet binder ihop reglerna 
+så man ej behöver skriva 2 gånger.
+ */
+a:hover,
+a:focus {
+  color: var(--choklad);
+  text-decoration-thickness: 3px;
+}
+
+
+header {
+  background-color: var(--choklad);
+  color: var(--kex);
+  text-align: center;
+  padding: 35px 20px 0;
+}
+
+/* Rubriken i sidhuvudet ska vara ljus mot den bruna bakgrunden */
+header h1 {
+  color: var(--kex);
+}
+
+/* Välkomsttexten under rubriken, centrerad i mitten av sidhuvudet */
+header p {
+  font-size: 1.25rem;
+  margin: 0 auto;
+}
+
+/* har gjort en slags dekorativ list under rutorna längst ner i headern ovanför menyn, med hjälp av ::after.
+skapas ett extra element i CSS så jag inte behöver ändra i HTML. Har märkt att CSS och HTML som är så
+parrarella ofta måste justeras något för att fungera ihop. Man skapar liksom ett nytt element. Hade kanske dock kunnat göra den som en div i html koden
+istället för då är det liksom "content". men får se. Nu är det ett tomt element som givits en bakgrundsbild som upprepar sig i
+sidled (x axeln ish) lite överkurs kanske */
+header::after {
+  content: "";
+  display: block;
+  height: 32px;
+  margin: 35px -20px 0;   /* negativ marginal drar ut listen till kanterna */
+    background-image: url("bilder/schackrutor.jpg");
+  background-repeat: repeat-x;
+}
+
+
+nav {
+/* Menyn får 20px tomt utrymme ovanför sitt innehåll, men ingen extra luft åt sidorna eller nedåt.
+Innehållet trycks alltså ner 20px från menyns överkant.
+ */
+  padding: 20px 0 0;
+}
+
+/* nav h2 väljer samtliga h2 rubriker inom en nav, rubriken blir centrerad, 
+ljus och lite mindre, utan linje under. */
+nav h2 {
+  text-align: center;
+  color: var(--kex);
+  font-size: 1.25rem;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0.5em;
+}
+
+/* Listan blir en flexbehållare: länkarna hamnar bredvid varandra.
+   flex-wrap låter dem bryta rad när det inte får plats.
+   gap ger jämnt mellanrum. Listpunkterna tas bort. */
+nav ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Raderna i menyn ska inte begränsas av radlängdsregeln för li */
+nav li {
+  max-width: none;
+}
+
+/* Menyknapp i utgångsläge är ljus knapp mot mörk header som ger kontrast och såvis uppfyller kravet för god läsbarhet. 
+display inline-block gör att länken ligger på samma rad som de andra, men ändå kan ha padding och höjd som en knapp. 
+padding styr luften innuti knappen och border bottom med 4px ger en tjock linje under knappen i terrakotta. 
+Border radius rundar av hörnen på ett element och att ta 6 gav lätt rundade hörn. Transition: background-color 
+0,2 s betyder att det är bakgrundsfärgen som ska animeras och sekunderna är hur lång tid det tar. 
+ */
+nav a:link,
+nav a:visited {
+  display: inline-block;
+  background-color: var(--kex);
+  color: var(--choklad);
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 6px;
+  border-bottom: 4px solid var(--terrakotta);
+  transition: background-color 0.2s;
+}
+
+/* knappen blir ljusare och texten mörkare så man ser mycket tydligare
+vilken länk som är markerad. */
+nav a:hover,
+nav a:focus {
+  background-color: var(--gradde);
+  color: var(--choklad-mork);
+  text-decoration: underline;
+}
+
+
+/* Medan knappen trycks ner: den "sjunker" lite */
+nav a:active {
+  border-bottom-width: 1px;
+  margin-top: 3px;
+}
+
+
+/* Text och bild ligger sida vid sida med flexbox och max-width + margin: 0 auto centrerar innehållet och begränsar bredden
+   på stora skärmar.*/
+.introduktion {
+  display: flex;
+  align-items: center;      /* centrerar vertikalt */
+  gap: 40px;                /* tidigare 500px, vilket tryckte bort bilden */
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 30px;
+}
+
+/* Texten tar en del av utrymmet, intro-text är en klass och är synkad med HTML-koden */
+.intro-text {
+  flex: 1;
+}
+
+/* Rubriken i introduktionen behöver ingen linje över hela bredden */
+.intro-text h2 {
+  display: inline-block;
+}
+
+/* Bildens behållare. margin: 0 tar bort webbläsarens standardmarginal
+   på figure-elementet. */
+.introduktion figure {
+  flex: 1;
+  margin: 0;
+}
+
+/* Bilden anpassas efter behållaren */
+.introduktion img {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin-left: auto;
+}
+
+
+/* Recept: Grid ger två kolumner. Varje recept är ett kort (article). 
+kolumnerna anpassar sig efter skärmbredden och innehållet centreras med en maxbredd på 1100px.*/
+.recepten {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* två lika breda kolumner */
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 30px 50px;
+}
+
+/* Rubriken "Recepten" sträcker sig över båda kolumnerna */
+.recepten > h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+/* Själva receptkortet har avvikande bakgrund, rundade hörn och tunn ram
+   gör att varje recept avgränsas från sidan. Flexbox i kolumn ställer
+   innehållet under varandra. */
+.recepten article {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: var(--kex-mork);
+  border: 1px solid var(--terrakotta);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+/* Ingredienslistor och instruktioner i korten */
+.recepten article ul,
+.recepten article ol {
+  margin: 0;
+  padding-left: 1.5em;
+}
+
+/* Receptbilderna har ram, rundade hörn, skugga och avstånd under.
+   Bredden anpassas efter kortet men blir aldrig större än 300px. */
+.recepten article img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border: 4px solid var(--gradde);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(78, 46, 33, 0.35);
+  margin-bottom: 8px;
+}
+
+/* Bildtexter mindre och kursiv */
+figcaption {
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-top: 6px;
+}
+
+
+/* Sidfoten, inte så mycket nytt att kommentera*/
+footer {
+  background-color: var(--choklad);
+  color: var(--kex);
+  padding: 20px 70px 50px;
+}
+
+/* Samma schackrutelist som i headern fast högst upp i sidfoten */
+footer::before {
+  content: "";
+  display: block;
+  height: 32px;
+  margin: -20px -70px 40px;
+  background-image: url("bilder/schackrutor.jpg");
+  background-repeat: repeat-x;
+}
+/* först hade jag inte delat upp dessa så även h3 fick border bottom colour 
+vilket ej behövs för h3 har ingen border bottom så det finns ingen linje att färga. 
+Därför delade jag upp dem i två regler. Color behövs dock på båda eftersom h2 och h3 har samma färg.
+ */
+
+footer h2,
+footer h3 {
+  color: var(--kex);
+}
+
+footer h2 {
+  border-bottom-color: var(--kex);
+}
+/* Länkar i sidfoten: ljusa mot mörk bakgrund, med samma tillstånd
+   som övriga länkar */
+footer a:link,
+footer a:visited {
+  color: var(--kex);
+}
+
+footer a:hover,
+footer a:focus {
+  color: var(--gradde);
+  text-decoration-thickness: 3px;
+}
+
+footer a:focus-visible {
+  outline-color: var(--gradde);
+}
+
+
+/* @media betyder: "använd bara reglerna nedan när fönstret är 700px brett eller smalare".
+   På större skärmar (dator, surfplatta) ignoreras allt som står inuti. */
+@media (max-width: 700px) {
+
+  /* body styr grundstorleken på all vanlig text på sidan.
+     1rem är webbläsarens standardstorlek (oftast 16px), så texten blir lagom på mobil. */
+  body {
+    font-size: 1rem;
+  }
+
+  /* Rubrikerna görs mindre så att de inte tar för stor plats eller bryts på många rader.
+     rem räknas från grundstorleken: 2rem är ungefär 32px och 1.6rem ungefär 26px. */
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  /* .recepten är en ruta med flera kort bredvid varandra (grid).
+     två kollummner datorn och 1 för mobil. */
+  .recepten {
+    grid-template-columns: 1fr;
+    padding: 20px 15px 40px;
+  }
+
+  /* .introduktion har text och bild bredvid varandra (flex).
+     flex-direction: column ställer dem under varandra i stället. */
+  .introduktion {
+    flex-direction: column;
+    padding: 30px 15px;
+  }
+
+  /* margin: 0 auto centrerar bilden i sidled när den ligger under texten. */
+  .introduktion img {
+    margin: 0 auto;
+  }
+
+  /* Mindre luft runt innehållet i footern, så att det får plats på en smal skärm. */
+  footer {
+    padding: 20px 20px 40px;
+  }
+
+  /* ::before är ett extra element som läggs först i footern, till exempel en dekorativ list.
+     De negativa marginalerna (-20px) drar ut listen till kanterna.
+     De måste vara lika stora som footerns padding ovan (20px), annars hamnar listen snett. */
+  footer::before {
+    margin: -20px -20px 30px;
+  }
+}

@@ -1,0 +1,769 @@
+<!-- säger åt webbläsaren att filen är en html-fil som alltid börjar såhär. -->
+<!DOCTYPE html>
+<!-- html börjar html-språket, här visas vilket språk sidan är för lang = language svenska. Viktigt för skärmläsare -->
+<html lang="sv">
+    <!-- head innehåller information till webbläsaren som ej ska synas direkt på sidan. Alltså inte innehåll -->
+    <head>
+        <!-- Utf-8 innehåller specialtecken, emojis, själva språkuppsättning inom html, gör t.ex så att man kan skriva å, ä, ö -->
+        <meta charset="utf-8">
+
+        <!-- viewport meta tag för att säkerställa korrekt visning på mobila enheter, denna struktur följer alltid början på en html-fil. -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <!-- Meta name= description är en kort sammanfattning av sidans innehåll, visas ofta under länken i sökresultat -->
+        <meta name="description" content="Sju sorters kakor är en klassisk svensk fikatradition. Här finns recept på sju småkakor att prova på!">
+
+        <!-- Titeln är texten som visas i webbläsarens flik och på sökresultat i sökmotorer -->
+        <title>
+            Sju sorters kakor
+        </title>
+        <!-- länk till css-filen som innehåller stilregler för sidan -->
+        <link rel="stylesheet" href="style.css"> 
+    </head>
+
+    <!-- body innehåller det innehåll som ska visas på sidan -->
+    <body>
+        <!-- header är sidhuvudet, innehåller rubrik, introduktion och navigation -->
+        <header>
+            <!-- rubriken -->
+            <h1>
+                Sju sorters kakor
+            </h1>
+
+            <p>
+                Hej och välkommen till denna receptsamlingen!
+            </p>
+
+            <!-- navigation, innehåller länkar till olika sektioner på sidan -->
+            <nav>
+                <!--valde h2 för att det är andra i priolistan för strukturen, 
+                man kan ha flera h2 men bara 1 h1, nästan närmare namnet på sidan, därför blir h2 rent logiskt en underrubrik snarare än stilistiskt, varje siffra blir en ny underrubrik till den ovan.   -->
+              <!-- id="meny" gör att man kan komma tillbaka till menyn om det länkas till den senare. -->
+                <h2 id="meny">
+                    Meny
+                </h2>
+
+                <!-- unordered list, onumrerad lista -->
+                <ul>
+                    <!-- list item, en punkt i listan. Eftersom Ul används blir det en punkt och inte ett nummer. Ul är själva "föräldrens" till li-->
+                     <li>
+                        <a href="#om-sju-sorters-kakor">
+                            Om sju sorters kakor
+                        </a>
+                     </li>
+                    <li>
+                        <!-- länk, pekar på artikeln hallongrottor -->
+                        <a href="#hallongrottor">
+                            Hallongrottor
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#drommar">
+                            Drömmar
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#finska-pinnar">
+                            Finska pinnar
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#schackrutor">
+                            Schackrutor
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#kolasnittar">
+                            Kolasnittar
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#chocolate-chip-cookies">
+                            Chocolate chip cookies
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#pepparkakor">
+                            Pepparkakor
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        
+        <!-- Huvudinnehållet på sidan ligger här. Inkluderar inte saker som sidhuvud och sidfot. -->
+        <main>
+           <!-- section för att dela in sidan i olika sektioner efter innehåll -->
+                <section class="introduktion">
+                 <div class="intro-text">
+                <h2 id="om-sju-sorters-kakor">
+                    Om sju sorters kakor
+                </h2>
+
+                <!-- p står för paragraf, innehåller text. -->
+                <!-- semantiskt inte stilistiskt så är denna texten indelad i olika paragrafer, något jag vill lägga till trots att det inte är "fel" att inte ha det enligt feedback från W3C, -->
+                <p>
+                    Att bjuda på sju sorters kakor är en klassisk svensk fikatradition och syftar på det minsta antalet kaksorter som etiketten 
+                    tidigare föreskrev att kakfatet ska innehålla. 
+                </p>
+                <p>
+                    Tanken är att erbjuda ett varierat urval av småkakor så att det finns något för 
+                    olika smaker: spröda, mjuka, chokladiga, kryddiga och fruktiga kakor. Utöver småkakorna serveras även vetebröd och och tårta.
+                </p>
+                <p> 
+                    Traditionen förknippas ofta med kafferep och högtider men passar lika bra till vardagsfika eller kalas och har funnits sedan 1800-talet.
+                    På den här sidan finns recept på sju småkakor att prova på! 
+                </p>
+                </div>
+              
+                <figure>
+                    <img src="bilder/lauren-gray-ingredients-unsplash.jpg" alt="Ägg, smör och vetemjöl på en kökshandduk" width="800">
+                    <figcaption>
+                        Bild på ingredienser som är vanliga i kakor. Genererad av ChatGPT.
+                    </figcaption>
+                </figure>
+            </section>
+
+        
+            
+            <section class="recepten">
+               <!-- 12/11-26 Ger receptdelen en egen klass så att jag kan styla den separat i CSS.
+                varje sektion ska ha en rubrik, hade glömt detta och fick feedback från W3C validator!! -->
+                <h2>
+                    Recepten
+                </h2>
+
+                <!-- article användes för varje recept för att strukturera innehållet semantiskt då varje recept är ett självständigt innehåll. -->
+                <article id="hallongrottor">
+                <!-- här valdes h3 för att "sju sorters kakor" är h1 och "recepten" är h2, därför blir själva rubriken h3, inte stilistiskt utan kronologiskt -->
+                    <h3>
+                        Hallongrottor
+                    </h3> 
+                    
+                    <p>
+                        Hallongrottor är mördegskakor med en liten grop fylld med ljuvlig hallonsylt. 
+                        De är både enkla att baka och uppskattade på kakfatet.
+                    </p>
+
+                    <!-- figure + figcaption : bild och bildtext hör ihop -->
+                    <figure> 
+                        <!-- img src visar sökväg till bild, alt visar text om bilden inte kan visas, det räcker att skriva bredd för att få en anpassad bildstorlek. 
+                        Skriver man både bredd och höjd riskerar man att ändra bildens proportioner -->
+                        <img src="bilder/hallongrottor-chatgpt-bild.jpg" alt="Hallongrottor" width="800">
+                        <!-- om det ligger en bild och en figcaption i en figure så fattar webbläsaren att de hör ihop -->
+                        <figcaption>
+                            Hallongrottor. Bild genererad av ChatGPT. 
+                        </figcaption>
+                    </figure>  
+
+                    <!-- h4 för att ingredienser är underrubrik till hallongrottor -->
+                    <h4>
+                        Ingredienser (för ca 20-24 kakor): 
+                    </h4> 
+
+                    <ul> 
+                        <li>
+                            200 g smör eller margarin
+                        </li>
+                         <li>
+                            1 dl strösocker
+                        </li>
+                        <li>
+                            2 tsk vaniljsocker
+                        </li>
+                        <li>
+                            4,5 dl vetemjöl
+                        </li>
+                        <li>
+                            1 tsk bakpulver
+                        </li>
+                        <li>
+                            1 dl fast hallonsylt
+                        </li>
+                    </ul>
+
+                    <!-- h4 för att insteruktioner är likgiltig underrubrik med ingridienser -->
+                    <h4>
+                        Gör så här:
+                    </h4>
+
+                    <ol>
+                        <li>
+                            Sätt ugnen på 200°C.
+                        </li>
+                        <li>
+                            Arbeta snabbt ihop smör, socker, vaniljsocker, vetemjöl och bakpulver till en deg. Gärna i matberedare.
+                        </li>
+                        <li>
+                            Rulla degen till små bollar och lägg dem i små kakformar ca 5 cm i diameter.
+                        </li>
+                        <li>
+                            Gör en grop i varje kaka med ett finger eller skaftet på en sked.
+                        </li>
+                        <li>
+                            Fyll groparna med hallonsylt.
+                        </li>
+                        <li>
+                            Grädda i cirka 12–15 minuter och låt sedan svalna på galler.
+                        </li>
+                    </ol>
+
+                    <p>
+                        <!-- en länk tillbaka till menyn kopplat till menyns id (se menyn under nav ovan) -->
+                        <a href="#meny">
+                            Tillbaka till menyn
+                        </a>
+                    </p>
+                </article>
+
+                <article id="drommar">
+                    <h3>
+                        Drömmar
+                    </h3> 
+                    
+                    <p>
+                        Drömmar är mycket spröda småkakor med mild vaniljsmak som är lätta att baka. 
+                        Hjorthornssalt gör att kakorna får sin karakteristiskt porösa och ljuvligt frasiga konsistens.
+                    </p>
+
+                    <figure>
+                        <img src="bilder/drommar.jpg" alt="Drömmar" width="800">
+                        <figcaption>
+                            Drömmar
+                        </figcaption>
+                    </figure>  
+
+                    <h4>
+                        Ingredienser (för ca 40-45 kakor): 
+                    </h4> 
+
+                    <ul> 
+                        <li>
+                            100 g smör 
+                        </li>
+                         <li>
+                            3 dl strösocker
+                        </li>
+                        <li>
+                            1 dl rapsolja
+                        </li>
+                        <li>
+                            2 tsk vaniljsocker
+                        </li>
+                        <li>
+                            1 tsk hjorthornssalt
+                        </li>
+                        <li>
+                            4 dl vetemjöl
+                        </li>
+                    </ul>
+
+                    <h4>
+                        Gör så här:
+                    </h4>
+
+                    <ol>
+                        <li>
+                            Sätt ugnen på 150°C.
+                        </li>
+                        <li>
+                            Rör smör och socker mjuk.
+                        </li>
+                        <li>
+                            Tillsätt oljan, lite i taget, under vispning.
+                        </li>
+                        <li>
+                            Blanda vaniljsocker och hjorthornssalt med lite av mjölet och rör ned blandningen i smeten. Tillsätt sedan resten av mjölet.
+                        </li>
+                        <li>
+                            Rulla små bollar av degen och lägg dem på plåtar med bakplåtspapper.
+                        </li>
+                        <li>
+                            Grädda mitt i ugnen i cirka 15-20 minuter och låt kallna på plåten.
+                        </li>
+                    </ol>
+
+                    <p>
+                        <!-- samma länk leder alltid tbx t menyn behöver inte kodas om, 
+                        koda en gång sen copy paste för att id är samma-->
+                        <a href="#meny">
+                            Tillbaka till menyn
+                        </a>
+                    </p>
+                </article>
+
+                <article id="finska-pinnar">
+                    <h3>
+                        Finska pinnar
+                    </h3> 
+                    
+                    <p>
+                        Finska pinnar är spröda mördegskakor med mandel och pärlsocker på toppen.
+                        Trots namnet är de en välkänd klassiker på svenska kakfat.
+                    </p>
+                
+                    <figure>
+                        <img src="bilder/almonds800.jpg" alt="Mandlar" width="800">
+                        <figcaption>
+                            Mandlar som används i finska pinnar
+                        </figcaption>
+                    </figure>  
+
+                    <h4>
+                        Ingredienser (för ca 60 st): 
+                    </h4> 
+
+                    <ul> 
+                        <li>
+                            200 g smör 
+                        </li>
+                         <li>
+                            1 dl strösocker
+                        </li>
+                        <li>
+                            4,5 dl vetemjöl
+                        </li>
+                        <li>
+                            1 tsk vaniljsocker
+                        </li>
+                        <li>
+                            1 dl mandelmjöl
+                        </li>
+                        <li>
+                            1 äggvita
+                        </li>
+                    </ul>
+                    <!-- anledningen till att garnering fick bli en h4 är för att den är likgiltig ingridienserna i dess
+                     innebörd och om jag hade gjort en h5 hade det en underrubrik till h4 ingredienser vilket det inte är för det är
+                     en fristående sektion -->
+                    <h4>
+                        Garnering:
+                    </h4>
+                    <p>
+                        ca 1 dl hackad sötmandel och 2 msk pärlsocker
+                    </p>
+
+                    <h4>
+                        Gör så här:
+                    </h4>
+
+                    <ol>
+                        <li>
+                            Sätt ugnen på 175 °C.
+                        </li>
+                        <li>
+                            Blanda mandel, mjöl och socker och rbeta ihop med tärnat smör till en deg. Låt vila i kylskåp ca 30 minuter
+                        </li>
+                        <li>
+                            Dela degen i 8 delar och rulla varje del till en 30 cm lång längd.
+                        </li>
+                        <li>
+                            Lägg längderna på en plåt med bakplåtspapper.
+                        </li>
+                        <li>
+                            Vispa upp äggvitan lätt och pensla längderna.
+                        </li>
+                        <li>
+                            Strö över hackad mandel och pärlsocker och dela längderna i ca 4 cm långa bitar. Sära bitarna lite så att de inte fastnar i varandra.
+                        </li>
+                        <li>
+                            Grädda mitt i ugnen i cirka 10-12 minuter.
+                        </li>
+                    </ol>
+
+                    <p>
+                        <a href="#meny">
+                            Tillbaka till menyn
+                        </a>
+                    </p>
+                </article>
+
+                <article id="schackrutor">
+                    <h3>
+                        Schackrutor
+                    </h3> 
+                    
+                    <p>
+                        Schackrutor är klassiska småkakor med ett dekorativt rutmönster av ljus och chokladsmakande mördeg.
+                        Kakorna blir spröda och ser mycket läckra ut på kakfatet.
+                        De imponerar med sitt utseende men är väldigt enkla att baka.
+                    </p>
+
+                    <figure>
+                        <img src="bilder/dark-dough-chess.jpg" alt="Schackrutor" width="800">
+                        <figcaption>
+                            Schackrutor
+                        </figcaption>
+                    </figure>  
+
+                    <h4>
+                        Ingredienser (för ca 50 kakor): 
+                    </h4> 
+
+                    <ul> 
+                        <li>
+                            200 g osaltat smör 
+                        </li>
+                         <li>
+                            1 dl strösocker
+                        </li>
+                        <li>
+                            4,5 dl vetemjöl
+                        </li>
+                    </ul>
+
+                    <p>
+                        <!-- strong fetmarkerar sektionerade elementen / drar extra uppmärksamhet till innehållet. 
+                         Det är inte stilistiskt utan används för att läsaren ska förstå hur ingredienserna ska användas.  -->
+                        <strong>Ljus deg:</strong> 2 tsk vaniljsocker
+                    </p>
+
+                    <p>
+                        <strong>Mörk deg:</strong> 2 msk kakao
+                    </p>
+
+
+                    <h4>
+                        Gör så här:
+                    </h4>
+
+                    <ol>
+                        <li>
+                            Ta fram smöret så att det hinner bli rumsvarmt.
+                        </li>
+                        <li>
+                            Vispa ihop smör och socker till en jämn smet.
+                        </li>
+                        <li>
+                            Tillsätt vetemjöl, lite i taget, och fortsätt röra tills det blir stora smulor.
+                        </li>
+                        <li>
+                            Dela degen i två lika stora delar.
+                        </li>
+                        <li>
+                            Arbeta in kakaon i den ena delen och vaniljsocker i den andra så att du får en ljus och en mörk deg.
+                        </li>
+                        <li>
+                            Dela degarna dem i två delar så du får två ljusa och två mörka delar.
+                        </li>
+                        <li>
+                            Rulla ut till längder och tryck till dem mot bakbordet så längderna får platta kanter. Lägg dem tätt ihop, med två ovanpå de andra så de bildar ett litet schackmönster.
+                        </li>
+                        <li>
+                            Låt vila i kylen 1-2 timmar.
+                        </li>
+                        <li>
+                            Sätt ugnen på 200 °C.
+                        </li>
+                        <li>
+                            Ta fram längden och skär ca 3–4 mm tjocka skivor.
+                        </li>
+                        <li>
+                            Lägg kakorna på en plåt med bakplåtspapper och grädda mitt i ugnen i ca 8–10 minuter.
+                        </li>
+                    </ol>
+
+                    <p>
+                        <a href="#meny">
+                            Tillbaka till menyn
+                        </a>
+                    </p>
+                </article>
+
+                <article id="kolasnittar">
+                    <h3>
+                        Kolasnittar
+                    </h3> 
+                    
+                    <p>
+                        Kolasnittar är avlånga lite sega småkakor med smak av sirap och vanilj.
+                        De skärs i sneda bitar direkt när de kommer ut ur ugnen.
+                    </p>
+
+                    <figure>
+                        <img src="bilder/kolasnittar-chatgpt-bild.jpg" alt="Kolasnittar" width="800">
+                        <figcaption>
+                            Kolasnittar. Bild genererad av ChatGPT.
+                        </figcaption>
+                    </figure>  
+
+                    <h4>
+                        Ingredienser (för ca 20 kakor): 
+                    </h4> 
+
+                    <ul> 
+                        <li>
+                            100 g smör 
+                        </li>
+                         <li>
+                            1 dl strösocker
+                        </li>
+                        <li>
+                            2 msk mörk sirap
+                        </li>
+                        <li>
+                            2,5 dl vetemjöl
+                        </li>
+                        <li>
+                            1 tsk bakpulver
+                        </li>
+                        <li>
+                            1 tsk vaniljsocker
+                        </li>
+                    </ul>
+
+                    <h4>
+                        Gör så här:
+                    </h4>
+
+                    <ol>
+                        <li>
+                            Sätt ugnen på 175°C.
+                        </li>
+                        <li>
+                            Rör smör, socker och sirap mjukt.
+                        </li>
+                        <li>
+                            Blanda vetemjöl, bakpulver och vaniljsocker. Arbeta sedan ihop med smörsmeten till en deg.
+                        </li>
+                        <li>
+                            Dela degen i två delar och rulla dem till längder ca 40 cm långa.
+                        </li>
+                        <li>
+                            Lägg längderna på en plåt med bakpltåspapper och platta till dem.
+                        </li>
+                        <li>
+                            Grädda mitt i ugnen cirka 12 minuter.
+                        </li>
+                        <li>
+                            Låt kakorna svalna något och skär längderna i sneda bitar medan de fortfarande är varma.
+                        </li>
+                    </ol>
+
+                    <p>
+                        <a href="#meny">
+                            Tillbaka till menyn
+                        </a>
+                    </p>
+                </article>
+
+                <article id="chocolate-chip-cookies">
+                    <h3>
+                        Chocolate chip cookies
+                    </h3> 
+                    
+                    <p>
+                        Chocolate chip cookies är mjuka och sega småkakor med bitar av choklad. De är en amerikansk klassiker som har blivit populär världen över.
+                        Passar perfekt med ett glas mjölk eller en kopp kaffe.
+                    </p>
+
+                    <figure>
+                        <img src="bilder/choc-chip.jpg" alt="Chocolate chip cookies" width="800">
+                        <figcaption>
+                            Chocolate chip cookies
+                        </figcaption>
+                    </figure>  
+
+                    <h4>
+                        Ingredienser (för 18 kakor): 
+                    </h4> 
+
+                    <ul> 
+                        <li>
+                            3 1/2 dl vetemjöl (3 1/2 dl motsvarar ca 210 g)
+                        </li>
+                         <li>
+                            1 tsk bikarbonat
+                        </li>
+                        <li>
+                            2 tsk vaniljsocker
+                        </li>
+                        <li>
+                            2 tsk majsstärkelse
+                        </li>
+                        <li>
+                            200 g rumsvarmt smör
+                        </li>
+                        <li>
+                            1/2 dl strösocker
+                        </li>
+                        <li>
+                            1 3/4 dl brunt farinsocker
+                        </li>
+                        <li>
+                            1 ägg
+                        </li>
+                        <li>
+                            150 g mörka chokladknappar
+                        </li>
+                    </ul>
+
+                    <h4>
+                        Gör så här:
+                    </h4>
+
+                    <ol>
+                        <li>
+                            Blanda vetemjöl, bikarbonat, vaniljsocker och majsstärkelse.
+                        </li>
+                        <li>
+                            Vispa smör, strösocker och farinsocker poröst med elvisp. Tillsätt ägget och vispa lite till.
+                        </li>
+                        <li>
+                            Tillsätt mjölblandningen. Arbeta snabbt ihop till en deg. Blanda i chokladknapparna.
+                        </li>
+                        <li>
+                            Ställ degen i kylskåpet i ca 30- 40 minuter.
+                        </li>
+                        <li>
+                            Sätt ugnen på 175°C, över- och undervärme.
+                        </li>
+                        <li>
+                            Dela degen i 18 lika stora bitar (för 18 st kakor, ca 50 g/bit). Rulla bitarna till bollar.
+                        </li>
+                        <li>
+                            Dela upp bollarna på 2 plåtar med bakplåtspapper (för 18 st kakor). Lägg bollarna med ordentligt avstånd mellan varandra eftersom dom ska flyta ut.
+                        </li>
+                        <li>
+                            Grädda en plåt i taget, mitt i ugnen i ca 15-20 minuter.
+                        </li>
+                        <li>
+                            Ta ut kakorna och låt dem svalna på plåten i 2-3 minuter innan du flyttar över dem på ett galler och låter svalna helt.
+                        </li>
+                    </ol>
+
+                    <p>
+                        <a href="#meny">
+                            Tillbaka till menyn
+                        </a>
+                    </p>
+                </article>
+
+                <article id="pepparkakor">
+                    <h3>
+                        Pepparkakor
+                    </h3> 
+                    
+                    <p>
+                        Pepparkakor är en svensk klassiker som ofta förknippas med julen.
+                        De är tunna, spröda och kryddiga småkakor som kan formas till olika figurer.
+                    </p>
+
+                    <figure>
+                        <img src="bilder/pepparkakor.jpg" alt="Pepparkakor" width="800">
+                        <figcaption>
+                            Pepparkakor
+                        </figcaption>
+                    </figure>  
+
+                    <h4>
+                        Ingredienser (för ca 80-100 pepparkakor): 
+                    </h4> 
+
+                    <ul> 
+                        <li>
+                            2 dl vispgrädde
+                        </li>
+                         <li>
+                            2 dl mörk sirap
+                        </li>
+                        <li>
+                            3 1/2 dl strösocker
+                        </li>
+                        <li>
+                            2 msk malen kanel
+                        </li>
+                        <li>
+                            1 msk malen kardemumma
+                        </li>
+                        <li>
+                            2 msk malen ingefära
+                        </li>
+                        <li>
+                            1 msk malen kryddnejlika
+                        </li>
+                        <li>
+                            250 g smör
+                        </li>
+                        <li>
+                            800 g vetemjöl (800 g vetemjöl motsvarar ca 13 1/4 dl)
+                        </li>
+                        <li>
+                            2 tsk bikarbonat
+                        </li>
+                    </ul>
+
+                    <h4>
+                        Gör så här:
+                    </h4>
+
+                    <ol>
+                        
+                        <li>
+                            Blanda grädde, sirap och socker i en kastrull. Tillsätt kryddorna och koka upp blandningen. Se här för en instruktionsfilm för att få till en perfekt pepparkaksdeg och lite tips och trix inför utbaket.
+                        </li>
+                        <li>
+                            Ta av kastrullen från plattan och lägg i smöret i bitar. Låt smöret smälta i den varma kastrullen.
+                        </li>
+                        <li>
+                            Häll mjöl och bikarbonat i en stor bunke och rör ner kryddsmeten och blanda till en deg.
+                        </li>
+                        <li>
+                            Linda in degen i plastfolie. Låt den stå kallt minst ett dygn så att smakerna utvecklas.
+                        </li>
+                        <li>
+                            Kavla ut degen tunt och ta ut kakor med mått. Lägg dem på smord plåt eller på bakplåtspapper. Grädda kakorna mitt i ugnen i 175°C (över- och undervärme) i ca 6-8 min.
+                        </li>
+                    </ol>
+
+                    <p>
+                        <a href="#meny">
+                            Tillbaka till menyn
+                        </a>
+                    </p>
+                </article>
+            </section>
+        </main>
+
+        <!-- footer är sidfoten till sidan. Här läggs sådant som källor och kontaktuppgifter -->
+        <footer>
+            <p>
+                Webbsidan är gjord av Isabella Rigo på uppdrag av kurs i webbutveckling, högskolan HKR.
+            </p>
+
+            <!-- hade jag valt en h3 hade det betytt att "denna rubriken är en underrubrik till överliggande h2" medan om jag väljer h2 är detta en underrubrik till huvudrubriken vilket känns 
+             mer rimligt -->
+            <h2>
+                Källor: 
+            </h2>
+
+            <ul>
+                <li>
+                    Hallongrottor, Drömmar, Finska pinnar, Schackrutor Kolasnittar är hämtade från kursmaterialet.
+                </li>
+
+                <li>
+                    Chocolate chip cookies är hämtade från <a href=https://www.ica.se/recept/chocolate-chip-cookies-728944/ target="_blank">ICA</a>.
+                    Bilden är tagen från <a href="https://www.pexels.com/photo/delicious-homemade-chocolate-chip-cookies-40292914/" target="_blank">Pexels</a>.
+                </li>
+                <li>
+                    <!-- om man har target="_blank" på innebär det att länken öppnas i en ny flik -->
+                    Pepparkakor är hämtade från <a href=https://www.ica.se/recept/pepparkaksdeg-728534/ target="_blank">ICA</a>.
+                    Bilden är tagen från <a href="https://www.pexels.com/photo/freshly-baked-gingerbread-cookies-on-tray-29646620/" target="_blank">Pexels</a>.
+                </li>
+                <li>
+                    Vissa bilder är genererade av ChatGPT. Se bildtexter. 
+                </li>
+            </ul>
+
+            <!-- representerar kontaktinformation  -->
+            <address>
+                Kontakt: 
+                <!-- när man använder mailto så vet webbläsaren att det är en mailadress och öppnar den i sin mailapp. -->
+                <a href="mailto:example@example.com">
+                    example@example.com
+                </a>
+            </address>
+        </footer>
+    </body>
+</html>
